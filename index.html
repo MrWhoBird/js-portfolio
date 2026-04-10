@@ -8,14 +8,62 @@
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <title>JS simple projects</title>
     <style>
-        section{
+        section {
             padding: 60px 0;
         }
     </style>
 </head>
 
 <body>
-    <!-- Main content -->
+
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light pt-5 pb-4 bg-body-tertiary">
+        <div class="container-fluid">
+            <!-- container-xxl -->
+            <!-- navbar brand / title -->
+            <a class="navbar-brand" href="#intro">
+                <span class="text-secondary fw-bold">
+                    Net Ninja Pro - the Book
+                </span>
+            </a>
+            <!-- toggle button for mobile nav -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav"
+                aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- navbar links -->
+            <div class="collapse navbar-collapse justify-content-end align-center" id="main-nav">
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#link">Link</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#dropdown" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Dropdown
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#action">Action</a></li>
+                            <li><a class="dropdown-item" href="#anotheraction">Another action</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#something">Something else here</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- main content -->
     <section id="intro">
         <div class="container-lg">
             <div class="row justify-content-center">
@@ -24,7 +72,8 @@
                         <div class="display-2">Test</div>
                         <div class="display-5 text-muted">Test 2</div>
                     </h1>
-                    <p class="lead my-4 text-muted">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nam eaque necessitatibus fuga ab est velit exercitationem laudantium asperiores, impedit harum!</p>
+                    <p class="lead my-4 text-muted">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nam eaque
+                        necessitatibus fuga ab est velit exercitationem laudantium asperiores, impedit harum!</p>
                     <a href="#pricing" class="btn btn-secondary btn-lg">Buy</a>
                 </div>
                 <div class="col-md-5 text-center">
@@ -32,6 +81,70 @@
                 </div>
             </div>
         </div>
+    </section>
+
+    <!-- pricing plans -->
+    <section id="pricing" class="bg-light mt-5">
+        <div class="container-lg">
+            <div class="text-center">
+                <h2>Pricing Plans</h2>
+                <p class="lead text-muted">Choose a pricing plan to suit you.</p>
+            </div>
+
+            <div class="row my-5 g-0 align-items-center justify-content-center">
+
+                <div class="col-8 col-lg-4 col-xl-3">
+                    <div class="card border-0">
+                        <div class="card-body text-center py-4">
+                            <h4 class="card-title">Starter Edition</h4>
+                            <p class="lead card-subtitle">eBook download only</p>
+                            <p class="display-5 my-4 text-primary fw-bold">$12.99</p>
+                            <p class="card-text mx-5 text-muted d-none d-lg-block">Lorem ipsum dolor sit amet
+                                consectetur adipisicing elit. Mollitia, vitae magni! Repellat commodi a fuga corporis
+                                saepe dolorum.</p>
+                            <a href="#" class="btn btn-outline-primary btn-lg mt-3">
+                                Buy Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-9 col-lg-4">
+                    <div class="card border-primary border-2">
+                        <div class="card-header text-center text-primary">Most Popular</div>
+                        <div class="card-body text-center py-5">
+                            <h4 class="card-title">Complete Edition</h4>
+                            <p class="lead card-subtitle">eBook download & all updates</p>
+                            <p class="display-4 my-4 text-primary fw-bold">$18.99</p>
+                            <p class="card-text mx-5 text-muted d-none d-lg-block">Lorem ipsum dolor sit amet
+                                consectetur adipisicing elit. Mollitia, vitae magni! Repellat commodi a fuga corporis
+                                saepe dolorum.</p>
+                            <a href="#" class="btn btn-outline-primary btn-lg mt-3">
+                                Buy Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-8 col-lg-4 col-xl-3">
+                    <div class="card border-0">
+                        <div class="card-body text-center py-4">
+                            <h4 class="card-title">Ultimate Edition</h4>
+                            <p class="lead card-subtitle">download, updates & extras</p>
+                            <p class="display-5 my-4 text-primary fw-bold">$24.99</p>
+                            <p class="card-text mx-5 text-muted d-none d-lg-block">Lorem ipsum dolor sit amet
+                                consectetur adipisicing elit. Mollitia, vitae magni! Repellat commodi a fuga corporis
+                                saepe dolorum.</p>
+                            <a href="#" class="btn btn-outline-primary btn-lg mt-3">
+                                Buy Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+
+        </div><!-- end container -->
     </section>
 
     <h1>Hello, world!</h1>
