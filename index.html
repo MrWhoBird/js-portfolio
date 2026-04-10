@@ -11,13 +11,37 @@
         section {
             padding: 60px 0;
         }
+
+        /* Default navbar */
+        #mainNavbar {
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* Smaller navbar when scrolled */
+        #mainNavbar.navbar-shrink {
+            padding: 5px 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            /* optional */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Optional: shrink brand text */
+        #mainNavbar .navbar-brand {
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        #mainNavbar.navbar-shrink .navbar-brand {
+            font-size: 1.2rem;
+        }
     </style>
 </head>
 
 <body>
 
     <!-- navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light pt-5 pb-4 bg-body-tertiary">
+    <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-light bg-body-tertiary sticky-top">
         <div class="container-fluid">
             <!-- container-xxl -->
             <!-- navbar brand / title -->
@@ -36,10 +60,10 @@
             <div class="collapse navbar-collapse justify-content-end align-center" id="main-nav">
                 <ul class="navbar-nav mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#home">Home</a>
+                        <a class="nav-link active" aria-current="page" href="#intro">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#link">Link</a>
+                        <a class="nav-link" href="#pricing">Link</a>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#dropdown" role="button" data-bs-toggle="dropdown"
@@ -141,7 +165,7 @@
                         </div>
                     </div>
                 </div>
-                
+
             </div>
 
         </div><!-- end container -->
@@ -204,6 +228,19 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const navbar = document.getElementById('mainNavbar');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('navbar-shrink');
+                } else {
+                    navbar.classList.remove('navbar-shrink');
+                }
+            });
+        });
+    </script>
 </body>
 
 </html>
