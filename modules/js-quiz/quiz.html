@@ -21,6 +21,18 @@
             </p>
         </div>
 
+        <!-- 🔹 Result Section (placeholder for later JS) -->
+        <div class="card mt-4 d-none" id="userScore">
+            <div class="card-body text-center">
+                <h4>Your Score:</h4>
+                <p class="display-6">0%</p>
+                <div class="text-center">
+                    <button id="tryAgainButton" class="btn btn-primary px-4">
+                        Try again
+                    </button>
+                </div>
+            </div>
+        </div>
         <!-- 🔹 Quiz Section -->
         <div class="card shadow-sm">
             <div class="card-body p-4">
@@ -129,21 +141,22 @@
 
                     <!-- Submit Button -->
                     <div class="text-center">
-                        <button type="submit" class="btn btn-primary px-4">
+                        <button id='submitButton' type="submit" class="btn btn-primary px-4">
                             Submit Answers
                         </button>
                     </div>
 
                 </form>
+                <!-- Generate Button -->
                 <div class="text-center">
-                    <button id='generator' type="submit" class="btn btn-primary px-4">
+                    <button id='generateQuestionButton' type="submit" class="btn btn-primary px-4">
                         Generate question
                     </button>
                 </div>
 
                 <div class="mb-4">
                     <h5>
-                        <span class="generatedquestion"></span>
+                        <span id="generatedQuestions"></span>
                     </h5>
 
                     <div class="form-check">
@@ -169,20 +182,6 @@
 
             </div>
         </div>
-
-        <!-- 🔹 Result Section (placeholder for later JS) -->
-        <div class="card mt-4 d-none" id="result">
-            <div class="card-body text-center">
-                <h4>Your Score:</h4>
-                <p class="display-6">0%</p>
-                <div class="text-center">
-                    <button class="btn btn-primary px-4">
-                        Try again
-                    </button>
-                </div>
-            </div>
-        </div>
-
     </div>
 
     <!-- 🔹 Footer -->

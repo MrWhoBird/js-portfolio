@@ -1,76 +1,25 @@
-const correctAnswers = ['b','c','c','a'];
-const result = document.querySelector('#result');
+//buttons
+const submitButton = document.querySelector('#submitButton');
+const generateQuestionButton = document.querySelector('#generateQuestionButton');
+const tryAgainButton = document.querySelector('#tryAgainButton');
+const radioButtons = document.querySelectorAll('input[type="radio"]');
+
+const correctAnswers = ['b', 'c', 'c', 'a'];
+const userScoreField = document.querySelector('#userScore');
 const form = document.querySelector('form');
-const submitButton = document.querySelector('body > div > div.card.shadow-sm > div > form > div.text-center > button')
-const tryAgainButton = document.querySelector('#result > div > div > button')
+const generatedQuestion = document.querySelector('#generatedQuestions');
 
-const generateQuestionButton = document.querySelector('#generator');
-const generatedQuestion = document.querySelector('.generatedquestion');
-
-// form.addEventListener('submit', e => {
-//     e.preventDefault();
-
-//     let score = 0;
-//     const userAnswers = [form.q1.value, form.q2.value, form.q3.value, form.q4.value ];
-    
-//     userAnswers.forEach((answer, indx) => {
-//         if(answer === correctAnswers[indx]){
-//             score += 25;
-//         }else{
-
-//         }
-//     })
-
-//     result.querySelector(".display-6").textContent = `${score}%`;
-//     result.classList.remove('d-none');
-// });
-// form.addEventListener('submit', e => {
-//     e.preventDefault();
-
-//     let score = 0;
-//     const userAnswers = [form.q1.value, form.q2.value, form.q3.value, form.q4.value];
-
-//     userAnswers.forEach((answer, indx) => {
-//         const correct = correctAnswers[indx];
-//         const question = form[`q${indx + 1}`];
-//         console.log(question)
-
-//         // get all options for this question
-//         const options = question.closest('div').parentElement.querySelectorAll('.form-check');
-        
-//         options.forEach(option => {
-//             const input = option.querySelector('input');
-
-//             // highlight correct answer
-//             if (input.value === correct) {
-//                 option.classList.add('text-success');
-//             }
-
-//             // highlight wrong selected answer
-//             if (input.checked && input.value !== correct) {
-//                 option.classList.add('text-danger');
-//             }
-//         });
-
-//         // score
-//         if (answer === correct) {
-//             score += 25;
-//         }
-//     });
-
-//     result.querySelector(".display-6").textContent = `${score}%`;
-//     result.classList.remove('d-none');
-// });
 
 form.addEventListener('submit', e => {
     e.preventDefault();
 
     let score = 0;
+
     const userAnswers = [form.q1.value, form.q2.value, form.q3.value, form.q4.value];
 
     userAnswers.forEach((answer, indx) => {
-        const correct = correctAnswers[indx];
-
+        // set the correct answer for this question
+        const correctAnswer = correctAnswers[indx];
         // get ALL inputs for this question
         const inputs = form.querySelectorAll(`input[name="q${indx + 1}"]`);
 
@@ -78,34 +27,36 @@ form.addEventListener('submit', e => {
             const option = input.closest('.form-check');
 
             // correct answer → green
-            if (input.checked && input.value === correct) {
+            if (input.value === correctAnswer) {
                 option.classList.add('text-success');
             }
 
             // wrong selected → red
-            if (input.checked && input.value !== correct) {
+            if (input.checked && input.value !== correctAnswer) {
                 option.classList.add('text-danger');
             }
         });
 
-        if (answer === correct) {
+        if (answer === correctAnswer) {
             score += 25;
         }
     });
-
-    result.querySelector(".display-6").textContent = `${score}%`;
-    result.classList.remove('d-none');
+    userScoreField.querySelector(".display-6").textContent = `${score}%`;
+    userScoreField.classList.remove('d-none');
     submitButton.classList.add('disabled');
+    radioButtons.forEach(radioButton => {
+        radioButton.disabled = true;
+    });
+    window.scrollTo(0, 0);
+
 });
 
 tryAgainButton.addEventListener('click', () => {
-    //scrollTo({ top: 0, behavior: 'smooth' });
-    history.scrollRestoration = "manual";
     location.reload();
 });
 
-generator.addEventListener('click', () => {
+
+generateQuestionButton.addEventListener('click', () => {
     console.log("generated");
-    
     generatedQuestion.textContent = 'generated';
 });
