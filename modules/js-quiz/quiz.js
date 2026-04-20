@@ -15,32 +15,43 @@ form.addEventListener('submit', e => {
 
     let score = 0;
 
-    const userAnswers = [form.q1.value, form.q2.value, form.q3.value, form.q4.value];
+    const userAnswers = [];
 
-    userAnswers.forEach((answer, indx) => {
+    correctAnswers.forEach((_, i) => {
+        const checked = form.querySelector(`input[name="q${i + 1}"]:checked`);
+        userAnswers.push(checked ? checked.value : null);
+    });
+
+    userAnswers.forEach((userAnswer, indx) => {
         // set the correct answer for this question
         const correctAnswer = correctAnswers[indx];
         // get ALL inputs for this question
         const inputs = form.querySelectorAll(`input[name="q${indx + 1}"]`);
+        // ✅ Better
+        // Pre - group once:
+        // const questions = form.querySelectorAll('.mb-4'); // or a dedicated class
+        // Then operate on each question container.
 
-        inputs.forEach(input => {
-            const option = input.closest('.form-check');
+            inputs.forEach(input => {
+                const option = input.closest('.form-check');
 
-            // correct answer → green
-            if (input.value === correctAnswer) {
-                option.classList.add('text-success');
-            }
+                // correct answer → green
+                if (input.value === correctAnswer) {
+                    option.classList.add('text-success');
+                }
 
-            // wrong selected → red
-            if (input.checked && input.value !== correctAnswer) {
-                option.classList.add('text-danger');
-            }
-        });
+                // wrong selected → red
+                if (input.checked && input.value !== correctAnswer) {
+                    option.classList.add('text-danger');
+                }
+            });
 
-        if (answer === correctAnswer) {
-            score += 25;
+        const pointsPerQuestion = 100 / correctAnswers.length;
+        if (userAnswer === correctAnswer) {
+            score += pointsPerQuestion;
         }
     });
+    
     userScoreField.querySelector(".display-6").textContent = `${score}%`;
     userScoreField.classList.remove('d-none');
     submitButton.classList.add('disabled');
