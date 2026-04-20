@@ -10,11 +10,39 @@ const form = document.querySelector('form');
 const generatedQuestion = document.querySelector('#generatedQuestions');
 
 
-form.addEventListener('submit', e => {
-    e.preventDefault();
 
-    //let score = 0;
+function calculateScore(userAnswers) {
+    let score = 0;
+    const pointsPerQuestion = 100 / correctAnswers.length;
 
+    userAnswers.forEach((userAnswer, i) => {
+        if (userAnswer === correctAnswers[i]) {
+            score += pointsPerQuestion;
+        }
+    });
+    console.log(score)
+    return score;
+}
+
+function highlightAnswers() {
+    correctAnswers.forEach((correct, i) => {
+        const inputs = form.querySelectorAll(`input[name="q${i + 1}"]`);
+
+        inputs.forEach(input => {
+            const option = input.closest('.form-check');
+
+            if (input.value === correct) {
+                option.classList.add('text-success');
+            }
+
+            if (input.checked && input.value !== correct) {
+                option.classList.add('text-danger');
+            }
+        });
+    });
+}
+
+function getUserAnswers() {
     const userAnswers = [];
 
     correctAnswers.forEach((_, i) => {
@@ -22,52 +50,17 @@ form.addEventListener('submit', e => {
         userAnswers.push(checked ? checked.value : null);
     });
 
-    function calculateScore(userAnswers) {
-        let score = 0;
-        const pointsPerQuestion = 100 / correctAnswers.length;
+    return userAnswers;
+}
 
-        userAnswers.forEach((userAnswer, i) => {
-            if (userAnswer === correctAnswers[i]) {
-                score += pointsPerQuestion;
-            }
-        });
+form.addEventListener('submit', e => {
+    e.preventDefault();
 
-        return score;
-    }
+    //let score = 0;
+    const userAnswers = getUserAnswers();
 
-    function highlightAnswers() {
-        correctAnswers.forEach((correct, i) => {
-            const inputs = form.querySelectorAll(`input[name="q${i + 1}"]`);
-
-            inputs.forEach(input => {
-                const option = input.closest('.form-check');
-
-                if (input.value === correct) {
-                    option.classList.add('text-success');
-                }
-
-                if (input.checked && input.value !== correct) {
-                    option.classList.add('text-danger');
-                }
-            });
-        });
-    }
-
-    userAnswers.forEach((userAnswer, indx) => {
-        // set the correct answer for this question
-        const correctAnswer = correctAnswers[indx];
-        // get ALL inputs for this question
-        const inputs = form.querySelectorAll(`input[name="q${indx + 1}"]`);
-        // ✅ Better
-        // Pre - group once:
-        // const questions = form.querySelectorAll('.mb-4'); // or a dedicated class
-        // Then operate on each question container.
-
-        highlightAnswers();
-        return userScore = calculateScore(userAnswers);
-
-    });
-
+    highlightAnswers();
+    const userScore = calculateScore(userAnswers);
     userScoreField.querySelector(".display-6").textContent = `${userScore}%`;
     userScoreField.classList.remove('d-none');
     submitButton.classList.add('disabled');
