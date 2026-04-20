@@ -26,8 +26,8 @@ form.addEventListener('submit', e => {
         let score = 0;
         const pointsPerQuestion = 100 / correctAnswers.length;
 
-        userAnswers.forEach((answer, i) => {
-            if (answer === correctAnswers[i]) {
+        userAnswers.forEach((userAnswer, i) => {
+            if (userAnswer === correctAnswers[i]) {
                 score += pointsPerQuestion;
             }
         });
@@ -63,25 +63,9 @@ form.addEventListener('submit', e => {
         // const questions = form.querySelectorAll('.mb-4'); // or a dedicated class
         // Then operate on each question container.
 
-        inputs.forEach(input => {
-            const option = input.closest('.form-check');
-
-            // correct answer → green
-            if (input.value === correctAnswer) {
-                option.classList.add('text-success');
-            }
-
-            // wrong selected → red
-            if (input.checked && input.value !== correctAnswer) {
-                option.classList.add('text-danger');
-            }
-        });
-
+        highlightAnswers();
         return userScore = calculateScore(userAnswers);
-        // const pointsPerQuestion = 100 / correctAnswers.length;
-        // if (userAnswer === correctAnswer) {
-        //     score += pointsPerQuestion;
-        // }
+
     });
 
     userScoreField.querySelector(".display-6").textContent = `${userScore}%`;
