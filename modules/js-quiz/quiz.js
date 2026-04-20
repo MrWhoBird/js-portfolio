@@ -53,21 +53,35 @@ function getUserAnswers() {
     return userAnswers;
 }
 
-form.addEventListener('submit', e => {
-    e.preventDefault();
-
-    //let score = 0;
-    const userAnswers = getUserAnswers();
-
-    highlightAnswers();
-    const userScore = calculateScore(userAnswers);
+function showResults(userScore) {
     userScoreField.querySelector(".display-6").textContent = `${userScore}%`;
     userScoreField.classList.remove('d-none');
     submitButton.classList.add('disabled');
+}
+
+function lockForm() {
     radioButtons.forEach(radioButton => {
         radioButton.disabled = true;
     });
     window.scrollTo(0, 0);
+}
+
+form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    const userAnswers = getUserAnswers();
+    const userScore = calculateScore(userAnswers);
+    highlightAnswers();
+
+    showResults(userScore);
+    // userScoreField.querySelector(".display-6").textContent = `${userScore}%`;
+    // userScoreField.classList.remove('d-none');
+    // submitButton.classList.add('disabled');
+    lockForm();
+    // radioButtons.forEach(radioButton => {
+    //     radioButton.disabled = true;
+    // });
+    // window.scrollTo(0, 0);
 
 });
 
